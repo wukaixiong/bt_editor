@@ -173,11 +173,7 @@ let stopUpdateListener: (() => void) | undefined
 onMounted(() => {
   stopUpdateListener = window.api.onUpdateStatus((status) => {
     updateStatus.value = status
-    if (status.status === 'available') {
-      ElMessage.success(`发现新版本 ${status.version}`)
-    } else if (status.status === 'downloaded') {
-      ElMessage.success(`更新 ${status.version} 已下载，可以重启安装`)
-    } else if (status.status === 'error') {
+    if (status.status === 'error') {
       ElMessage.error(status.message)
     }
   })
