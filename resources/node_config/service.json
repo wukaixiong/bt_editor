@@ -1,0 +1,17 @@
+[
+  {
+    "name": "example_service",
+    "label": "示例服务",
+    "help": "服务参数的配置示例，不包含业务执行逻辑。",
+    "description": "{{message}}",
+    "properties": [
+      {
+        "name": "message",
+        "tooltip": "服务的文本参数，最多 100 个字符。",
+        "type": "string",
+        "placeholder": "请输入服务参数",
+        "maxlength": 100
+      }
+    ]
+  }
+]

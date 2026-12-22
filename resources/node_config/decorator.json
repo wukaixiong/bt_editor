@@ -1,0 +1,17 @@
+[
+  {
+    "name": "example_condition",
+    "label": "示例条件",
+    "help": "条件装饰器的配置示例。具体比较逻辑需要由业务运行端实现。",
+    "description": "阈值 {{threshold}}",
+    "properties": [
+      {
+        "name": "threshold",
+        "tooltip": "示例阈值，允许 0 到 100。",
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ]
+  }
+]

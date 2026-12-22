@@ -1,0 +1,119 @@
+.detail-field {
+  min-width: 0;
+  color: var(--ui-text);
+}
+
+.detail-field__heading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 18px;
+  margin-bottom: 6px;
+}
+
+.detail-field__label {
+  min-width: 0;
+  color: var(--ui-text-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.detail-field__required {
+  margin-left: 3px;
+  color: var(--el-color-danger);
+}
+
+.detail-field__key {
+  max-width: 92px;
+  padding: 1px 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--ui-popup-alt);
+  color: var(--ui-text-muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-field__help {
+  flex: none;
+  margin-left: auto;
+  color: var(--ui-text-faint);
+  font-size: 13px;
+  cursor: help;
+}
+
+.detail-field__help:hover {
+  color: var(--ui-text-subtle);
+}
+
+.detail-field__control {
+  min-width: 0;
+}
+
+.detail-field__control .el-input,
+.detail-field__control .el-select,
+.detail-field__control .el-input-number {
+  width: 100%;
+}
+
+.detail-field__error {
+  margin: 5px 0 0 !important;
+  color: var(--el-color-danger) !important;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.detail-field.is-error .el-input__wrapper,
+.detail-field.is-error .el-select__wrapper,
+.detail-field.is-error .el-textarea__inner {
+  box-shadow: 0 0 0 1px var(--el-color-danger) inset;
+}
+
+.detail-field--switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 28px;
+}
+
+.detail-field--switch .detail-field__heading {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.detail-field--switch .detail-field__help {
+  margin-left: 0;
+}
+
+.detail-field--switch .detail-field__control {
+  flex: none;
+}
+
+.detail-field--switch .detail-field__error {
+  flex-basis: 100%;
+}
+
+.custom-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.details-inline-empty {
+  margin: 0 !important;
+  color: var(--ui-text-faint) !important;
+  font-size: 12px;
+  line-height: 1.6;
+}

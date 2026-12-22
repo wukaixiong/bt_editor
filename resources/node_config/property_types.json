@@ -1,0 +1,6 @@
+{
+  "non-negative-number": {
+    "type": "number",
+    "min": 0
+  }
+}

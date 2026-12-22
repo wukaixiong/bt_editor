@@ -1,0 +1,341 @@
+.node-parts {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-inline: 24px;
+}
+
+.node-parts .tree-link-handle {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  z-index: 3;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    transform: translateX(-50%);
+    border: 2px solid var(--selection-outline);
+    border-radius: 50%;
+    background: var(--selection-surface);
+    box-shadow: 0 0 0 2px var(--ui-canvas);
+    pointer-events: none;
+  }
+
+  &.vue-flow__handle-top::before {
+    top: 0;
+  }
+
+  &.vue-flow__handle-bottom::before {
+    bottom: 0;
+  }
+
+  &.connectable:hover::before,
+  &.connecting::before {
+    background: var(--selection-hover);
+  }
+
+  &.valid::before {
+    border-color: var(--node-service-accent);
+    background: var(--selection-valid);
+  }
+
+  &:not(.connectable)::before {
+    opacity: 0.5;
+  }
+}
+
+.node,
+.trace-legend-mark,
+.tree-minimap-node {
+  --node-surface: var(--node-base-surface);
+  --node-outline: var(--node-base-outline);
+  --node-icon-container: var(--node-base-icon);
+  --node-accent: var(--node-base-accent);
+}
+
+.node,
+.trace-legend-mark {
+  display: flex;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 116px;
+  min-height: 42px;
+  padding: 6px 8px;
+  gap: 8px;
+  border: 1px solid var(--node-outline);
+  border-radius: 10px;
+  background-color: var(--node-surface);
+  color: var(--node-text);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 28%);
+
+  &:hover {
+    border-color: var(--node-accent);
+  }
+
+  &.node-part-selected {
+    box-shadow:
+      0 0 0 2px var(--selection-outline),
+      0 3px 7px rgb(0 0 0 / 32%);
+    z-index: 1;
+  }
+
+  .node-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 7px;
+    background-color: var(--node-icon-container);
+    color: var(--node-accent);
+    font-size: 13px;
+  }
+
+  .node-comment {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+
+    .el-icon {
+      flex-shrink: 0;
+    }
+  }
+
+  .branch-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    border: 1px solid var(--node-outline);
+    border-radius: 5px;
+    background: var(--node-icon-container);
+    color: var(--node-accent);
+    font-size: 9px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--node-accent);
+    }
+  }
+
+  .abort-mode-badge,
+  .inverse-check-badge,
+  .finish-once-badge,
+  .node-loop-badge,
+  .force-result-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 11px;
+    height: 11px;
+    border-radius: 4px;
+    color: var(--ui-text-bright);
+    font-size: 7px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .node-validation-badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border: 1px solid #f0a39f;
+    border-radius: 50%;
+    background: var(--ui-danger);
+    color: var(--ui-text-bright);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .node-text {
+    display: grid;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    max-width: 208px;
+    overflow-wrap: anywhere;
+    text-align: left;
+
+    p {
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .node-title,
+    .node-label:first-child {
+      color: inherit;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .node-label {
+      color: var(--node-label);
+      font-size: 10px;
+      font-weight: 550;
+    }
+
+    .node-priority {
+      color: var(--node-accent);
+      font-size: 9px;
+      font-weight: 500;
+    }
+
+    .node-description {
+      color: var(--node-description);
+      font-size: 9px;
+    }
+  }
+}
+
+[data-node-role='selector'] {
+  --node-surface: var(--node-selector-surface);
+  --node-outline: var(--node-selector-outline);
+  --node-icon-container: var(--node-selector-icon);
+  --node-accent: var(--node-selector-accent);
+}
+
+[data-node-role='sequence'] {
+  --node-surface: var(--node-sequence-surface);
+  --node-outline: var(--node-sequence-outline);
+  --node-icon-container: var(--node-sequence-icon);
+  --node-accent: var(--node-sequence-accent);
+}
+
+[data-node-role='parallel'] {
+  --node-surface: var(--node-parallel-surface);
+  --node-outline: var(--node-parallel-outline);
+  --node-icon-container: var(--node-parallel-icon);
+  --node-accent: var(--node-parallel-accent);
+}
+
+[data-node-role='task'] {
+  --node-surface: var(--node-task-surface);
+  --node-outline: var(--node-task-outline);
+  --node-icon-container: var(--node-task-icon);
+  --node-accent: var(--node-task-accent);
+}
+
+.decorator-node,
+.service-node {
+  min-height: 34px;
+  padding-block: 4px;
+  border-radius: 8px;
+}
+
+[data-node-role='decorator'] {
+  --node-surface: var(--node-decorator-surface);
+  --node-outline: var(--node-decorator-outline);
+  --node-icon-container: var(--node-decorator-icon);
+  --node-accent: var(--node-decorator-accent);
+}
+
+[data-node-role='service'] {
+  --node-surface: var(--node-service-surface);
+  --node-outline: var(--node-service-outline);
+  --node-icon-container: var(--node-service-icon);
+  --node-accent: var(--node-service-accent);
+}
+
+p.tooltip-content {
+  max-width: 300px;
+  white-space: pre-wrap;
+}
+
+:root {
+  --trace-failure-color: var(--trace-failure);
+  --trace-error-color: var(--trace-error);
+}
+
+// 使用内描边，不改变节点测量尺寸，也不覆盖选中外框。
+:is(.node, .trace-legend-mark)[data-trace-status]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 2px solid var(--trace-color);
+  border-radius: inherit;
+  pointer-events: none;
+}
+:is(.node, .trace-legend-mark, .trace-result-pill)[data-trace-status='running'] {
+  --trace-color: var(--trace-running);
+}
+:is(.node, .trace-legend-mark, .trace-result-pill)[data-trace-status='success'] {
+  --trace-color: var(--trace-success);
+}
+:is(.node, .trace-legend-mark, .trace-result-pill)[data-trace-status='failure'] {
+  --trace-color: var(--trace-failure-color);
+}
+:is(.node, .trace-legend-mark, .trace-result-pill)[data-trace-status='aborted'] {
+  --trace-color: var(--trace-aborted);
+}
+:is(.node, .trace-legend-mark, .trace-result-pill)[data-trace-status='error'] {
+  --trace-color: var(--trace-error-color);
+}
+
+// 激活和检查结果用独立的圆点，分别显示在节点左侧上方和下方。
+:is(.node, .trace-legend-mark)[data-trace-active='true']::before,
+:is(.node, .trace-legend-mark)[data-trace-kind='check'][data-trace-status]:not(
+    [data-trace-status='error']
+  )::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  left: -12px;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border: 1px solid var(--trace-activation-border);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:is(.node, .trace-legend-mark)[data-trace-active='true']::before {
+  top: calc(50% - 6px);
+  color: rgb(185 255 249 / 68%);
+  box-shadow: 0 0 0 1px currentColor;
+  background: var(--trace-activation);
+  animation: trace-active-breathe 2s ease-in-out infinite;
+}
+
+:is(.node, .trace-legend-mark)[data-trace-kind='check'][data-trace-status]:not(
+    [data-trace-status='error']
+  )::after {
+  top: calc(50% + 6px);
+  border-color: var(--ui-panel-recessed);
+  background: var(--trace-color);
+}
+
+@keyframes trace-active-breathe {
+  50% {
+    box-shadow: 0 0 0 3px currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.node, .trace-legend-mark)[data-trace-active='true']::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+allowBuilds:
+  '@parcel/watcher': false
+  electron-winstaller: false
+  core-js: true
+  esbuild: true
+  vue-demi: true
+minimumReleaseAgeExclude:
+  - electron-vite@6.0.0

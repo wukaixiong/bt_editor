@@ -1,0 +1,17 @@
+[
+  {
+    "name": "selector",
+    "label": "选择节点",
+    "icon": "circle-question"
+  },
+  {
+    "name": "sequence",
+    "label": "顺序节点",
+    "icon": "right-long"
+  },
+  {
+    "name": "simple_parallel",
+    "label": "并行节点",
+    "icon": "random"
+  }
+]

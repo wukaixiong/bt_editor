@@ -1,0 +1,48 @@
+appId: com.wukaixiong.bteditor
+productName: bt_editor
+directories:
+  buildResources: resources
+icon: resources/icon.png
+files:
+  - out/**
+  - resources/**
+  - package.json
+asarUnpack:
+  - resources/**
+win:
+  executableName: bt_editor
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+mac:
+  icon: resources/icon-mac.png
+  target: dir
+  category: public.app-category.developer-tools
+  identity: '-'
+  notarize: false
+dmg:
+  artifactName: ${name}-${version}-${arch}.${ext}
+linux:
+  icon: resources/icon.png
+  target:
+    - AppImage
+    - snap
+    - deb
+  category: Utility
+appImage:
+  artifactName: ${name}-${version}.${ext}
+npmRebuild: false
+# Windows 更新检查读取 GitHub Releases 中的更新元数据和安装包。
+publish:
+  provider: github
+  owner: wukaixiong
+  repo: bt_editor
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/

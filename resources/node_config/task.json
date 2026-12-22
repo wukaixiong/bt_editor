@@ -1,0 +1,16 @@
+[
+  {
+    "name": "example_task",
+    "label": "示例任务",
+    "help": "等待任务的配置示例。实际执行逻辑需要由业务运行端实现。",
+    "description": "等待 {{duration}} 毫秒",
+    "properties": [
+      {
+        "name": "duration",
+        "tooltip": "等待时长，单位为毫秒。",
+        "type": "non-negative-number",
+        "suffix": "毫秒"
+      }
+    ]
+  }
+]
