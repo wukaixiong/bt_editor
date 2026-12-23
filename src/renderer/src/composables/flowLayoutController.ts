@@ -7,7 +7,7 @@ const separationX = 30
 const separationY = 40
 const baseWidth = 100
 const baseHeight = 40
-const zoomLevel = 2.5
+const maxFitZoom = 1.6
 
 interface FlowLayoutControllerOptions {
   nodes: Ref<BtNode[]>
@@ -143,7 +143,7 @@ export function createFlowLayoutController(options: FlowLayoutControllerOptions)
     await options.getVueFlow()?.fitView({
       padding: 0.2,
       duration: 500,
-      maxZoom: zoomLevel
+      maxZoom: maxFitZoom
     })
   }
 

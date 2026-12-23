@@ -15,11 +15,12 @@ function listen<T>(channel: string, callback: (value: T) => void) {
 }
 
 const api: DesktopApi = {
-  updateSupported: process.platform === 'win32',
+  updateSupported: process.platform === 'win32' && !process.defaultApp,
   checkForUpdates: () => invoke('check-for-updates'),
   downloadUpdate: () => invoke('download-update'),
   installUpdate: () => invoke('install-update'),
   getAppVersion: () => invoke('get-app-version'),
+  getUpdateStatus: () => invoke('get-update-status'),
   onUpdateStatus: (callback) => listen('update-status', callback),
   nativeMenu: process.platform === 'darwin' && process.argv.includes('--kxbt-native-menu'),
   customWindowChrome: process.platform !== 'darwin',

@@ -7,12 +7,18 @@ let getWindow: (() => BrowserWindow | undefined) | undefined
 let checkInProgress = false
 let restartForUpdate = false
 let updateDownloaded = false
+let currentStatus: UpdateStatus = { status: 'idle' }
 
 function send(status: UpdateStatus) {
+  currentStatus = status
   const window = getWindow?.()
   if (window && !window.isDestroyed() && !window.webContents.isDestroyed()) {
     window.webContents.send('update-status', status)
   }
+}
+
+export function getUpdateStatus() {
+  return currentStatus
 }
 
 function releaseNotesText(notes: string | Array<{ note: string }> | null | undefined) {
@@ -68,7 +74,6 @@ export function initializeAutoUpdate(getMainWindow: () => BrowserWindow | undefi
 
 export async function checkForUpdates() {
   if (process.platform !== 'win32' || !app.isPackaged) {
-    send({ status: 'error', message: '自动更新目前仅在已安装的 Windows 版本中可用。' })
     return
   }
   if (checkInProgress) return

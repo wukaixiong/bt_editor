@@ -41,7 +41,7 @@ async function promptDownload(status: Extract<UpdateStatus, { status: 'available
     )
     void window.api.downloadUpdate()
   } catch {
-    // 稍后再处理时保留版本状态，用户仍可从设置中下载。
+    // 用户选择稍后时，版本状态仍可在设置中查看。
   } finally {
     updatePromptOpen = false
   }

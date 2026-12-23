@@ -135,7 +135,6 @@
 
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { ElMessage } from 'element-plus'
 import { useEditorSettingsStore } from '@renderer/stores/editorSettingsStore'
 import type { UpdateStatus } from '../../../../../shared/ipc'
 
@@ -150,10 +149,12 @@ defineEmits<{
 const settings = useEditorSettingsStore()
 const updateSupported = window.api.updateSupported
 const appVersion = ref('')
-const updateStatus = ref<UpdateStatus>({ status: 'not-available' })
+const updateStatus = ref<UpdateStatus>({ status: 'idle' })
 const updateDescription = computed(() => {
   if (!window.api.updateSupported) return '应用内更新目前仅支持 Windows'
   switch (updateStatus.value.status) {
+    case 'idle':
+      return '检查应用是否有可用更新'
     case 'checking':
       return '正在检查更新…'
     case 'available':
@@ -173,10 +174,8 @@ let stopUpdateListener: (() => void) | undefined
 onMounted(() => {
   stopUpdateListener = window.api.onUpdateStatus((status) => {
     updateStatus.value = status
-    if (status.status === 'error') {
-      ElMessage.error(status.message)
-    }
   })
+  void window.api.getUpdateStatus().then((status) => (updateStatus.value = status))
   void window.api.getAppVersion().then((version) => (appVersion.value = version))
 })
 

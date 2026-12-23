@@ -30,6 +30,7 @@ import { LiveTraceArchive } from './services/liveTraceArchive'
 import {
   checkForUpdates,
   downloadUpdate,
+  getUpdateStatus,
   installUpdate
 } from './services/autoUpdate'
 import {
@@ -199,6 +200,7 @@ export default function setupIPC(desktop: DesktopHandlers = {}) {
   if (registered) return
   registered = true
   handle('get-app-version', () => app.getVersion())
+  handle('get-update-status', () => getUpdateStatus())
   handle('check-for-updates', async () => {
     await checkForUpdates()
   })

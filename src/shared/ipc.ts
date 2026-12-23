@@ -65,6 +65,7 @@ export interface RecentBtProject extends BtFileLocation {
   lastOpenedAt: number
 }
 export type UpdateStatus =
+  | { status: 'idle' }
   | { status: 'checking' }
   | { status: 'available'; version: string; releaseNotes?: string }
   | { status: 'not-available' }
@@ -78,6 +79,7 @@ export interface InvokeContract {
   'download-update': { args: []; result: void }
   'install-update': { args: []; result: void }
   'get-app-version': { args: []; result: string }
+  'get-update-status': { args: []; result: UpdateStatus }
   'open-documentation': { args: [context: DocumentationContext]; result: void }
   'get-documentation-context': { args: []; result: DocumentationContext }
   'close-documentation': { args: []; result: boolean }
@@ -163,6 +165,7 @@ export interface DesktopApi {
   downloadUpdate: InvokeMethod<'download-update'>
   installUpdate: InvokeMethod<'install-update'>
   getAppVersion: InvokeMethod<'get-app-version'>
+  getUpdateStatus: InvokeMethod<'get-update-status'>
   onUpdateStatus: (callback: (status: UpdateStatus) => void) => () => void
   nativeMenu: boolean
   customWindowChrome: boolean
